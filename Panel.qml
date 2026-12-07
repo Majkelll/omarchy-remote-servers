@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -20,7 +21,7 @@ Panel {
   property bool networkOffline: false
   property string networkDetail: ""
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.45)
   readonly property color faint: Qt.darker(foreground, 1.7)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
@@ -51,8 +52,8 @@ Panel {
   function colorForRow(server) {
     if (root.stale) return root.faint
     var stat = root.stats[server.id]
-    if (Model.needsAttention(stat)) return Color.urgent
-    if (stat && stat.reachable) return Color.accent
+    if (Model.needsAttention(stat)) return Commons.Color.urgent
+    if (stat && stat.reachable) return Commons.Color.accent
     return root.faint
   }
 
@@ -245,7 +246,7 @@ Panel {
     hasCursor: selected
     current: activeRow
     foreground: root.foreground
-    accent: Color.accent
+    accent: Commons.Color.accent
 
     onSelectedChanged: if (selected) scrollArea.ensureVisible(rowSurface)
 
@@ -429,7 +430,7 @@ Panel {
                 text: root.paused ? Model.GLYPH.pause
                   : (root.networkOffline ? Model.GLYPH.offline
                     : (root.alarmed ? Model.GLYPH.serverOff : Model.GLYPH.server))
-                color: root.alarmed ? Color.urgent : (root.stale ? root.dim : root.foreground)
+                color: root.alarmed ? Commons.Color.urgent : (root.stale ? root.dim : root.foreground)
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.display
               }
@@ -443,7 +444,7 @@ Panel {
                   iconText: root.paused ? Model.GLYPH.play : Model.GLYPH.pause
                   tooltipText: root.paused ? "Start checking again" : "Stop checking"
                   foreground: root.foreground
-                  hoverColor: Color.accent
+                  hoverColor: Commons.Color.accent
                   fontFamily: root.fontFamily
                   onClicked: root.togglePaused()
                 }
@@ -453,7 +454,7 @@ Panel {
                   tooltipText: "Refresh now"
                   enabled: !root.paused && root.servers.length > 0
                   foreground: root.foreground
-                  hoverColor: Color.accent
+                  hoverColor: Commons.Color.accent
                   fontFamily: root.fontFamily
                   onClicked: root.refresh()
                 }
@@ -463,7 +464,7 @@ Panel {
 
           StateBanner {
             visible: root.configError !== ""
-            tone: Color.urgent
+            tone: Commons.Color.urgent
             glyph: Model.GLYPH.alert
             title: "servers.json"
             detail: root.configError
@@ -481,7 +482,7 @@ Panel {
           // below is the last thing that was known, not the current state.
           StateBanner {
             visible: !root.paused && root.networkOffline
-            tone: Color.urgent
+            tone: Commons.Color.urgent
             glyph: Model.GLYPH.offline
             title: "No connection"
             detail: root.networkDetail === ""
@@ -494,7 +495,7 @@ Panel {
             visible: text !== ""
             width: parent.width
             text: Model.errorText(root.actionError)
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
@@ -649,7 +650,7 @@ Panel {
               visible: text !== ""
               width: parent.width
               text: root.formError
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
               wrapMode: Text.WordWrap
@@ -789,7 +790,7 @@ Panel {
                               : (rowEntry.stat
                                 ? Model.rowStatLine(rowEntry.stat)
                                 : ("not checked yet · " + Model.targetLabel(rowEntry.modelData)))))
-                        color: !root.stale && Model.needsAttention(rowEntry.stat) ? Color.urgent : root.faint
+                        color: !root.stale && Model.needsAttention(rowEntry.stat) ? Commons.Color.urgent : root.faint
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.caption
                         elide: Text.ElideRight
@@ -806,7 +807,7 @@ Panel {
                         iconText: Model.GLYPH.console
                         tooltipText: "Open a console"
                         foreground: root.foreground
-                        hoverColor: Color.accent
+                        hoverColor: Commons.Color.accent
                         fontFamily: root.fontFamily
                         onClicked: root.connectTo(rowEntry.modelData.id)
                       }
@@ -887,7 +888,7 @@ Panel {
                       text: "Remove"
                       iconText: Model.GLYPH.remove
                       foreground: root.foreground
-                      accent: Color.urgent
+                      accent: Commons.Color.urgent
                       fontFamily: root.fontFamily
                       fontSize: Style.font.caption
                       onClicked: root.removeServer(rowEntry.modelData.id)
